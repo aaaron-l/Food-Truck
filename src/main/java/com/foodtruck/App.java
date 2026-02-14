@@ -34,7 +34,7 @@ public class App {
             html += "<option value='' disabled selected>-- Select a sandwich --</option>";
             html += "<option value='sandwich_turkey'>Turkey Sandwich ($9.50)</option>";
             html += "<option value='sandwich_veggie'>Veggie Sandwich ($8.75)</option>";
-            html += "<option value='sandwich_tuna'>Tuna Sandwich ($9.25)</option>";
+            html += "<option value='sandwich_tuna'>Tuna Sandwich ($19.25)</option>";
             html += "</select></p>";
 
             // Drink
@@ -95,7 +95,10 @@ public class App {
             html += "<li>Drink: " + drink.getName() + " - " + money(drink.getPrice()) + "</li>";
             html += "</ul>";
 
+
+            html += "<p><b>Subtotal:</b> " + money(total) + "</p>";
             if (total > 20.0) {
+                html += "<p><b>Discount:</b> " + money(total*0.1) + "<p>";
                 total *= .9;
             }
             html += "<p><b>Total Charge:</b> " + money(total) + "</p>";
